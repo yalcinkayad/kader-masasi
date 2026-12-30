@@ -1,6 +1,6 @@
 (function(){
 const K=globalThis.KM,A=globalThis.ART,B=globalThis.KMBot,app=document.getElementById('app'),info=document.getElementById('info'),toastEl=document.getElementById('toast');
-const COL=['var(--p0)','var(--p1)'],VER=1,N=K.SIGNS;
+const COL=['var(--p0)','var(--p1)'],VER=2,N=K.SIGNS;
 const CN={Y:'Yerleş',S:'Saldır',K:'Kalkan',T:'Tuzak'};
 const CD={Y:'Evine komşu boş bir evi alırsın. Rakip de aynı eve gelirse ev boş kalır.',S:'Evine komşu bir rakip evini alırsın. Kalkan ya da tuzak varsa saldırı durur.',K:'Seçtiğin evin bu tur alınamaz.',T:'Seçtiğin evine gizli tuzak kurarsın. Biri saldırana kadar kalır, saldıranı durdurur ve 2 enerjisini sana verir.'};
 const EN=['Sakin gök','Dolunay','Mars','Venüs','Merkür geri','Jüpiter','Tutulma'];
@@ -179,7 +179,7 @@ function draw(){const p=G.me,lock=mine(),z=S.sign[p],q=K.P[z],W=G.tut&&G.tut.wan
  else if(U.sw)hint.textContent='Değiştirmek istediğin karta dokun. Yerine tur sonunda yenisi gelir.';
  else{const n=slots();hint.textContent=U.sel.length?U.sel.map(x=>(x.c==='P'?PW[z][0]:CN[x.c])+(x.t>=0?' → '+N[x.t]+(x.u!==undefined?(z===6?' ⇄ ':' ve ')+N[x.u]:''):'')).join(' · ')+(n>0?` · ${n} hakkın daha var`:''):`Bir karta dokun, sonra parlayan evlerden birini seç. Bu tur ${n} kart hakkın var.`}
  const left=S.en[p]-moves().reduce((n,m)=>m.c==='D'?n:n+K.cost(S,p,m.c),0);
- $('#bot').innerHTML=`<div class="hand">${S.hand[p].map((c,i)=>{const s=U.sel.find(x=>x.i===i),no=!s&&!U.sw&&(lock||can(c));return`<button class="cd ${s?'sel':''} ${U.cur&&U.cur.i===i?'cur':''} ${no?'no':''} ${U.swap===i?'sw':''} ${W&&W.c===c&&!U.cur&&!s&&!lock&&S.hand[p].indexOf(c)===i?'need':''}" style="--c:${COL[p]}" data-i="${i}"><i>${K.cost(S,p,c)}</i>${A.card(U.swap===i?'D':c)}<span>${U.swap===i?'Değişecek':CN[c]}</span>${s?`<em>${N[s.t]}</em>`:''}</button>`}).join('')}</div>
+ $('#bot').innerHTML=`<div class="hand">${S.hand[p].map((c,i)=>{const s=U.sel.find(x=>x.i===i),no=!s&&!U.sw&&(lock||can(c));return`<button class="cd ${s?'sel':''} ${U.cur&&U.cur.i===i?'cur':''} ${no?'no':''} ${U.swap===i?'sw':''} ${W&&W.c===c&&!U.cur&&!s&&!lock&&S.hand[p].indexOf(c)===i?'need':''}" style="--c:${COL[p]}" data-i="${i}"><i>${K.cost(S,p,c)}</i>${A.card(U.swap===i?'D':c)}<span>${U.swap===i?'Yenile':CN[c]}</span>${s?`<em>${N[s.t]}</em>`:''}</button>`}).join('')}</div>
  <div class="low">${(()=>{const s=U.sel.find(x=>x.i===-1),no=!s&&(lock||can('P'));return`<button class="pwb ${s?'sel':''} ${U.cur&&U.cur.i===-1?'cur':''} ${no?'no':''} ${W&&W.c==='P'&&!U.cur&&!s&&!lock?'need':''}" id="pw" style="--c:${COL[p]}">${A.sign(z)}<span><b>${PW[z][0]}</b>${K.ready(S,p)?'Hazır'+(q.c?', '+q.c+' enerji':', bedava'):S.cd[p]>K.C.last?'Bu oyunda bitti':S.cd[p]+'. turda hazır'}</span><u>${q.c?q.c+' enerji':'Bedava'}</u></button>`})()}
  <div class="act"><button class="btn sm" id="sw" aria-pressed="${U.sw}" ${lock?'disabled':''}>Kart<br>değiştir</button><button class="btn go ${W&&W.lock&&!lock?'need':''}" id="lk" ${lock?'disabled':''}>${lock?'Seçimin kilitli':U.sel.length?`Kilitle · ${left} enerji kalır`:'Kart oynamadan geç'}</button></div></div>`;
  app.querySelectorAll('.cd').forEach(e=>e.onclick=()=>tapCard(S.hand[p][+e.dataset.i],+e.dataset.i));on('#pw',()=>tapCard('P',-1));

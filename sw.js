@@ -1,5 +1,5 @@
 // İnternet varsa her zaman en yeni sürüm açılır (iki telefonda aynı kurallar olsun diye), yoksa kayıtlı kopya.
-const CACHE='kader-masasi-1';
+const CACHE='kader-masasi-2';
 const FILES=['./','index.html','style.css','engine.js','bot.js','net.js','art.js','ui.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','fonts/yeseva-one-latin-400-normal.woff2','fonts/yeseva-one-latin-ext-400-normal.woff2','fonts/onest-latin-wght-normal.woff2','fonts/onest-latin-ext-wght-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kader-masasi-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

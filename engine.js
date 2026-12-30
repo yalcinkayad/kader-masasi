@@ -8,7 +8,7 @@ const P=[
  {c:4,d:4,f:1,a:4,t:'atk'},{c:4,d:4,k:1,t:'emp'},{c:2,d:4,a:3,t:'swap'},{c:0,d:2,f:1,x:1,s:4,e:2,k:1,t:'own'},
  {c:5,d:5,a:4,t:'far'},{c:4,d:4,a:4,t:'emp'},{c:4,d:5,t:'any'},{c:4,d:3,t:'fog'}];
 // Denge payı: ölçümde geride kalan eşleşmede burca verilen ek enerji [ilk tur, sonraki turlar] ve ek kart
-const BAL={};
+const BAL={"1-0":3,"0-2":3,"0-7":3,"0-11":1,"1-2":3,"1-4":3,"5-1":2,"8-1":2,"1-11":2,"3-2":3,"4-2":5,"2-5":5,"2-7":3,"8-2":1,"2-9":5,"2-10":4,"11-2":3,"5-3":2,"6-3":5,"8-3":3,"3-11":3,"7-4":1,"8-4":2,"4-9":2,"5-6":1,"5-7":2,"5-8":5,"5-9":1,"10-5":1,"6-7":4,"6-8":1,"6-10":3,"8-7":5,"11-7":3,"9-8":3,"10-8":3,"9-10":2,"10-11":2};
 const C={lv:[[0,0,0],[1,1,0],[2,2,0],[0,0,1],[1,1,1],[2,2,1]],income:1,maxE:10,start:3,win:7,last:12,hand:5,bag:'YYYSSSKKKTTT',trapSteal:2,first:2,cu:2,wide:0,oneS:0};
 const COST={Y:2,S:3,K:1,T:2};
 const EV=['sakin','dolunay','mars','venus','merkur','jupiter','tutulma'];
