@@ -1,6 +1,6 @@
 (function(){
 const K=globalThis.KM,A=globalThis.ART,B=globalThis.KMBot,app=document.getElementById('app'),info=document.getElementById('info'),toastEl=document.getElementById('toast');
-const COL=['var(--p0)','var(--p1)'],VER=2,N=K.SIGNS;
+const COL=['var(--p0)','var(--p1)'],VER=3,N=K.SIGNS;
 const CN={Y:'Yerleş',S:'Saldır',K:'Kalkan',T:'Tuzak'};
 const CD={Y:'Evine komşu boş bir evi alırsın. Rakip de aynı eve gelirse ev boş kalır.',S:'Evine komşu bir rakip evini alırsın. Kalkan ya da tuzak varsa saldırı durur.',K:'Seçtiğin evin bu tur alınamaz.',T:'Seçtiğin evine gizli tuzak kurarsın. Biri saldırana kadar kalır, saldıranı durdurur ve 2 enerjisini sana verir.'};
 const EN=['Sakin gök','Dolunay','Mars','Venüs','Merkür geri','Jüpiter','Tutulma'];
@@ -21,7 +21,7 @@ const on=(s,f)=>{const e=$(s);if(e)e.onclick=f};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h|0};
 const nm=p=>G.names[p]||('Oyuncu '+(p+1));
 const mean=z=>{const q=K.P[z];return`${q.c?q.c+' enerji':'Bedava'} · ${q.a?q.a:2}. turdan itibaren · sonra ${q.d} turda bir${q.f?' · kart hakkından yemez':''}`};
-const balText=()=>[0,1].filter(p=>S.bal[p]).map(p=>{const[a,b,c]=K.C.lv[S.bal[p]],t=[];if(b)t.push(`her tur ${b} enerji`);if(c)t.push('1 kart');return`${N[S.sign[p]]} – ${N[S.sign[1-p]]} eşleşmesinde ${nm(p)} ${t.join(' ve ')} fazla alır, böylece şansınız eşitlenir.`}).join('');
+const balText=()=>[0,1].filter(p=>S.bal[p]).map(p=>{const[a,b,c]=K.C.lv[S.bal[p]],t=[];if(b)t.push(`her tur ${b} enerji`);if(c)t.push(c===2?'iki turda bir 1 kart':'1 kart');return`${N[S.sign[p]]} – ${N[S.sign[1-p]]} eşleşmesinde ${nm(p)} ${t.join(' ve ')} fazla alır, böylece şansınız eşitlenir.`}).join('');
 function misText(m){const h=K.houses(m).map(i=>N[i]);return m[0]===0?`${h.slice(0,-1).join(', ')} ve ${h[2]} evlerinin üçünü de al`:`${h.join(', ')} evlerinden 3’ünü al, toplam 5 evin olsun`}
 
 function misShort(m){const h=K.houses(m).map(i=>N[i]).join(', ');return m[0]===0?h:`${h} (3’ü yeter, toplam 5 ev)`}

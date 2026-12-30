@@ -7,9 +7,9 @@ const P=[
  {c:5,d:4,a:3,f:1,t:'atk'},{c:0,d:3,e:2,g:1,f:1,x:1,t:'none'},{c:6,d:4,w:2,a:5,t:'emp2'},{c:3,d:4,f:1,a:3,t:'home'},
  {c:4,d:4,f:1,a:4,t:'atk'},{c:4,d:4,k:1,t:'emp'},{c:2,d:4,a:3,t:'swap'},{c:0,d:2,f:1,x:1,s:4,e:2,k:1,t:'own'},
  {c:5,d:5,a:4,t:'far'},{c:4,d:4,a:4,t:'emp'},{c:4,d:5,t:'any'},{c:4,d:3,t:'fog'}];
-// Denge payı: ölçümde geride kalan eşleşmede burca verilen ek enerji [ilk tur, sonraki turlar] ve ek kart
-const BAL={"1-0":3,"0-2":3,"0-7":3,"0-11":1,"1-2":3,"1-4":3,"5-1":2,"8-1":2,"1-11":2,"3-2":3,"4-2":5,"2-5":5,"2-7":3,"8-2":1,"2-9":5,"2-10":4,"11-2":3,"5-3":2,"6-3":5,"8-3":3,"3-11":3,"7-4":1,"8-4":2,"4-9":2,"5-6":1,"5-7":2,"5-8":5,"5-9":1,"10-5":1,"6-7":4,"6-8":1,"6-10":3,"8-7":5,"11-7":3,"9-8":3,"10-8":3,"9-10":2,"10-11":2};
-const C={lv:[[0,0,0],[1,1,0],[2,2,0],[0,0,1],[1,1,1],[2,2,1]],income:1,maxE:10,start:3,win:7,last:12,hand:5,bag:'YYYSSSKKKTTT',trapSteal:2,first:2,cu:2,wide:0,oneS:0};
+// Denge payı: ölçümde geride kalan eşleşmede burca verilen ek enerji [ilk tur, sonraki turlar] ve ek kart (2: iki turda bir)
+const BAL={"1-0":6,"0-2":3,"0-7":3,"0-11":1,"1-2":3,"1-4":3,"5-1":2,"8-1":2,"1-11":2,"3-2":3,"4-2":3,"2-5":5,"2-7":3,"8-2":1,"2-9":5,"2-10":4,"11-2":2,"5-3":6,"6-3":5,"8-3":3,"3-11":2,"7-4":6,"8-4":2,"4-9":2,"5-6":1,"5-7":2,"5-8":5,"5-9":1,"10-5":1,"6-7":4,"6-8":1,"6-10":3,"8-7":5,"11-7":3,"9-8":3,"10-8":3,"9-10":2,"10-11":2};
+const C={lv:[[0,0,0],[1,1,0],[2,2,0],[0,0,1],[1,1,1],[2,2,1],[1,1,2]],income:1,maxE:10,start:3,win:7,last:12,hand:5,bag:'YYYSSSKKKTTT',trapSteal:2,first:2,cu:2,wide:0,oneS:0};
 const COST={Y:2,S:3,K:1,T:2};
 const EV=['sakin','dolunay','mars','venus','merkur','jupiter','tutulma'];
 function rnd(s){s.r=(s.r+0x6D2B79F5)|0;let t=Math.imul(s.r^s.r>>>15,1|s.r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
@@ -110,7 +110,7 @@ function resolve(s0,mv,L,quick){const s=clone(s0),o0=s0.own,sh=[new Set,new Set]
  if(s.turn>=C.last){s.win=best();s.why='time';return s}
  s.xk=xk;if(quick)return s;
  s.turn++;s.ev=s.next;s.next=nextEv(s);income(s);
- for(let p=0;p<2;p++){const lim=C.hand+(n[p]<n[1-p]?1:0)+(s.bal[p]?C.lv[s.bal[p]][2]:0);draw(s,p,Math.min(8-s.hand[p].length,Math.max(0,lim-s.hand[p].length)+xk[p]))}
+ for(let p=0;p<2;p++){const lim=C.hand+(n[p]<n[1-p]?1:0)+(s.bal[p]?(C.lv[s.bal[p]][2]===2?s.turn%2:C.lv[s.bal[p]][2]):0);draw(s,p,Math.min(8-s.hand[p].length,Math.max(0,lim-s.hand[p].length)+xk[p]))}
  return s}
 Object.assign(G,{BAL,SIGNS,P,C,M,COST,EV,init,resolve,targets,targets2,legal,W,cost,slots,ready,cnt,run,prog,houses,pool,rnd,clone,done,nb});
 })(typeof module!=='undefined'?module.exports:(globalThis.KM={}));
